@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 부동산 브리핑 · 2026-12-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#141413; --light:#faf9f5; --light-gray:#e8e6dc; --mid-gray:#b0aea5;
+  --orange:#d97757; --blue:#6a9bcc; --green:#788c5d;
+  --mute:rgba(20,20,19,0.62); --on-dark-mute:rgba(250,249,245,0.6);
+  --line:rgba(20,20,19,0.1);
+  --heading:'Poppins', Arial, sans-serif;
+  --body:'Lora', Georgia, serif;
+  --label:'Poppins', Arial, sans-serif;
+  --maxw:1100px; --ease:cubic-bezier(.16,1,.3,1);
+}
+body{ margin:0; background:var(--light); color:var(--dark); font-family:var(--body); -webkit-font-smoothing:antialiased; }
+h1,h2,h3{ margin:0; font-family:var(--heading); font-weight:600; letter-spacing:-0.01em; text-wrap:balance; }
+a{ color:var(--orange); }
+::selection{ background:var(--orange); color:var(--light); }
+:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding-inline:28px; }
+section{ padding-block:74px; }
+section.on-dark{ background:var(--dark); color:var(--light); }
+section.bg-soft{ background:var(--light-gray); }
+
+.eyebrow{ font-family:var(--label); font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--mute); display:inline-flex; align-items:center; gap:0.5em; background:var(--light-gray); padding:6px 14px; border-radius:999px; }
+.eyebrow.on-dark{ background:rgba(250,249,245,0.08); color:var(--on-dark-mute); }
+.eyebrow::before{ content:''; width:6px; height:6px; background:var(--orange); border-radius:50%; display:inline-block; }
+
+.chip-group{ display:flex; flex-wrap:wrap; gap:6px; background:var(--light-gray); padding:6px; border-radius:12px; width:fit-content; max-width:100%; }
+.chip{ font-family:var(--label); font-size:0.84rem; font-weight:500; background:transparent; color:var(--mute);
+  border:none; border-radius:8px; padding:8px 16px; cursor:pointer; transition:all 0.25s ease; }
+.chip:hover{ color:var(--dark); }
+.chip.active{ background:var(--light); color:var(--orange); box-shadow:0 1px 4px rgba(20,20,19,0.12); }
+
+.card{ background:var(--light); border:1px solid var(--line); border-radius:16px; padding:22px 20px;
+  transition:transform 0.3s var(--ease), box-shadow 0.3s ease, border-color 0.3s ease; }
+.card:hover{ transform:translateY(-4px); box-shadow:0 16px 32px -16px rgba(20,20,19,0.18); border-color:rgba(217,119,87,0.35); }
+.card .name{ font-family:var(--heading); font-weight:600; font-size:1.05rem; margin-bottom:4px; line-height:1.4; }
+.card .tag{ font-family:var(--label); font-size:0.7rem; color:var(--mute); text-transform:uppercase; letter-spacing:0.04em; }
+
+.compare{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:700px){ .compare{ grid-template-columns:1fr; } }
+.compare > div{ border-radius:22px; padding:34px 30px; background:var(--light); }
+.compare .muted{ border:1px solid var(--line); }
+.compare .emphasis{ border:2px solid var(--orange); }
+
+.pill{ font-family:var(--label); font-size:0.68rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  padding:5px 11px; border-radius:999px; display:inline-block; }
+.pill.neutral{ background:var(--light-gray); color:var(--mute); }
+.pill.active{ background:var(--orange); color:var(--light); }
+
+.progress{ position:fixed; top:0; left:0; height:2px; width:0%; background:linear-gradient(90deg,var(--orange),var(--blue)); z-index:100; transition:width 0.1s linear; }
+.blob{ position:absolute; border-radius:50%; filter:blur(50px); pointer-events:none; }
+@keyframes driftA{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(40px,30px) scale(1.12); } }
+@keyframes driftB{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-36px,24px) scale(1.08); } }
+@keyframes driftC{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(20px,-26px) scale(1.1); } }
+.reveal{ opacity:0; transform:translateY(20px); transition:opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+
+/* ---------- hero ---------- */
+.hero{ position:relative; overflow:hidden; padding-block:96px 78px; }
+.hero .blob.a{ width:420px; height:420px; background:rgba(217,119,87,0.28); top:-140px; right:-60px; animation:driftA 17s ease-in-out infinite; }
+.hero .blob.b{ width:340px; height:340px; background:rgba(106,155,204,0.24); top:60px; right:180px; animation:driftB 20s ease-in-out infinite; }
+.hero .blob.c{ width:260px; height:260px; background:rgba(120,140,93,0.2); top:-40px; left:-80px; animation:driftC 15s ease-in-out infinite; }
+.hero .wrap{ position:relative; z-index:1; }
+.hero h1{ font-size:clamp(2.1rem, 5.2vw, 3.4rem); line-height:1.16; margin:20px 0 0; max-width:19ch; }
+.hero .lede{ font-size:1.12rem; line-height:1.75; color:var(--mute); max-width:62ch; margin:20px 0 0; font-style:italic; }
+.meta-row{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:30px; font-family:var(--label); font-size:0.8rem; color:var(--mute); }
+.meta-row b{ color:var(--dark); font-weight:600; }
+
+/* ---------- stat tiles ---------- */
+.stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-top:44px; }
+.stat{ background:var(--light); padding:24px 22px; }
+@media (min-width:1040px){ .stats{ grid-template-columns:repeat(4,1fr); } }
+.stat .k{ font-family:var(--label); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--mute); }
+.stat .v{ font-family:var(--heading); font-weight:600; font-size:1.92rem; letter-spacing:-0.02em; margin-top:10px;
+  font-variant-numeric:tabular-nums; line-height:1; }
+.stat .v.up{ color:var(--orange); }
+.stat .v.down{ color:var(--blue); }
+.stat .s{ font-size:0.84rem; color:var(--mute); margin-top:9px; line-height:1.55; }
+
+.sec-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:14px; margin-bottom:12px; }
+h2.t{ font-size:clamp(1.5rem,3.2vw,2.05rem); margin-top:16px; }
+.sub{ color:var(--mute); font-size:1rem; line-height:1.75; max-width:64ch; margin:14px 0 0; }
+section.on-dark .sub{ color:var(--on-dark-mute); }
+
+/* ---------- source compare ---------- */
+.srcnum{ font-family:var(--heading); font-weight:600; font-size:2.5rem; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; line-height:1; }
+.srcrow{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:0.94rem; }
+.srcrow:last-child{ border-bottom:none; }
+.srcrow span:last-child{ font-family:var(--heading); font-weight:600; font-variant-numeric:tabular-nums; }
+.warn{ margin-top:22px; padding:16px 18px; border-left:3px solid var(--orange); background:rgba(217,119,87,0.07);
+  border-radius:0 10px 10px 0; font-size:0.92rem; line-height:1.7; color:var(--mute); }
+.warn b{ color:var(--dark); }
+
+/* ---------- pipeline (dark) ---------- */
+.flow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-top:38px; }
+.step{ border:1px solid rgba(250,249,245,0.16); border-radius:16px; padding:22px 20px; background:rgba(250,249,245,0.03); }
+.step .n{ font-family:var(--label); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--orange); }
+.step .big{ font-family:var(--heading); font-weight:600; font-size:2.1rem; letter-spacing:-0.02em; margin-top:12px; line-height:1; font-variant-numeric:tabular-nums; }
+.step .d{ font-size:0.88rem; line-height:1.65; color:var(--on-dark-mute); margin-top:10px; }
+.bar{ display:flex; height:10px; border-radius:999px; overflow:hidden; margin-top:40px; border:1px solid rgba(250,249,245,0.18); }
+.bar i{ display:block; height:100%; }
+.legend{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; font-family:var(--label); font-size:0.76rem; color:var(--on-dark-mute); }
+.legend i{ width:9px; height:9px; border-radius:2px; display:inline-block; margin-right:7px; }
+
+/* ---------- news list ---------- */
+.newsgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; margin-top:26px; }
+.card .top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:11px; }
+.impact{ font-family:var(--label); font-size:0.72rem; font-weight:600; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dir{ font-family:var(--heading); font-weight:600; font-size:0.86rem; }
+.dir.up{ color:var(--orange); } .dir.down{ color:var(--blue); } .dir.flat{ color:var(--mid-gray); }
+.card .why{ font-size:0.9rem; line-height:1.68; color:var(--mute); margin-top:10px; }
+.card .src{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+.note{ font-family:var(--label); font-size:0.66rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--orange);
+  border:1px dashed rgba(217,119,87,0.5); border-radius:999px; padding:4px 10px; }
+.meter{ height:4px; border-radius:999px; background:var(--light-gray); overflow:hidden; margin-top:14px; }
+.meter i{ display:block; height:100%; background:var(--orange); }
+
+/* ---------- watchlist ---------- */
+.watch{ margin-top:30px; border-top:1px solid var(--line); }
+.wrow{ display:grid; grid-template-columns:118px 1fr; gap:6px 24px; padding:20px 0; border-bottom:1px solid var(--line); align-items:start; }
+@media (max-width:620px){ .wrow{ grid-template-columns:1fr; } }
+.wdate{ font-family:var(--label); font-size:0.78rem; font-weight:600; color:var(--orange); letter-spacing:0.04em; padding-top:2px; }
+.wtitle{ font-family:var(--heading); font-weight:600; font-size:1.02rem; line-height:1.45; }
+.wwhy{ font-size:0.92rem; line-height:1.7; color:var(--mute); margin-top:6px; }
+
+footer{ background:var(--light-gray); padding-block:48px; font-size:0.86rem; color:var(--mute); line-height:1.8; }
+footer b{ color:var(--dark); }
+footer code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86em; background:rgba(20,20,19,0.06); padding:2px 6px; border-radius:5px; }
+.fine{ font-family:var(--label); font-size:0.74rem; color:var(--mute); margin-top:14px; letter-spacing:0.01em; }
+
+.card.restored{ border-color:rgba(120,140,93,0.55); box-shadow:inset 3px 0 0 var(--green); }
+.card.restored:hover{ border-color:var(--green); }
+.card .note{ font-family:var(--label); font-size:0.68rem; color:var(--green); font-weight:600; }
+code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86em; background:var(--light-gray); padding:1px 5px; border-radius:4px; }
+.tbl{ width:100%; border-collapse:collapse; margin-top:24px; font-size:0.9rem; }
+.tbl th,.tbl td{ padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+.tbl th{ font-family:var(--label); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--mute); font-weight:600; }
+.tbl td.n{ font-variant-numeric:tabular-nums; text-align:right; font-family:var(--label); font-weight:500; }
+.tbl tr:hover td{ background:rgba(217,119,87,0.04); }
+.neg{ color:var(--blue); } .pos{ color:var(--orange); }
+@media (max-width:720px){
+  .tbl{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; white-space:normal; font-size:0.84rem; }
+  .tbl tbody,.tbl thead{ display:table; width:100%; min-width:560px; }
+  .tbl th,.tbl td{ padding:8px 9px; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<section class="hero">
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <div class="wrap">
+    <span class="eyebrow">주간 브리핑 · 2026년 12월 10~11일 · 13회차</span>
+    <h1>매매는 꺾였고<br>전세는 안 꺾였다</h1>
+    <p class="lede">12월 10일 한국부동산원이 공표한 12월 1주(12.7 기준) 서울 아파트 매매가격지수는 <b>-0.05%</b> — <b>2주 연속 하락, 낙폭은 4배로 커졌다.</b> 같은 주 서울 전세는 <b>+0.10%</b>로 <b>96주 연속</b> 올랐다. 정부는 하루 사이에 <b>공급 가속</b>(민간택지 미분양 <b>최대 100% 매입확약</b>, 주택공급 통합지원센터 12/11 출범)과 <b>수요 억제</b>(고위험 주담대 위험가중치 <b>최대 4배</b>, 2027년 1분기)를 동시에 내놨다. 1차 출처 전수표를 열면 더 선명하다 — <b>2026년 서울 1위는 성북(+18.44%)</b>이고 <b>강남(-3.61%)·서초(-1.60%)는 연초 누적이 마이너스</b>, <b>동남권 전체는 +0.46%</b>다.</p>
+    <div class="meta-row">
+      <span class="tag">판독 기간 2026-12-10 ~ 12-11 (사용자 지정 2일 창)</span>
+      <span class="tag">후보 47건 → Jev 채택 20 + 리더 복원 27 + 미복원 0</span>
+      <span class="tag">doc-eval news <b>84.7</b></span>
+      <span class="tag">1차 출처 6곳 직접 수집</span>
+      <span class="tag">본문 33,615자</span>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="k">서울 아파트 매매</div>
+        <div class="v down">-0.05%</div>
+        <div class="s">부동산원 12월 1주(기준 12/7, 발표 12/10 14:00)<br>전주 -0.01% → <b>낙폭 4배 확대</b> · 94주 연속 상승 종료 후 2주 연속 하락</div>
+      </div>
+      <div class="stat">
+        <div class="k">서울 아파트 전세</div>
+        <div class="v up">+0.10%</div>
+        <div class="s">같은 보도자료 · 전주 +0.09%<br><b>96주 연속 상승</b> · 매매 하락에도 강남 +0.13%·송파 +0.14%·마포 +0.19%</div>
+      </div>
+      <div class="stat">
+        <div class="k">서울 최대 낙폭</div>
+        <div class="v down">송파 -0.58%</div>
+        <div class="s">부동산원 자치구별(1차 출처 HWP 파싱)<br>강남 -0.38% · 서초 -0.23% · <b>강남 11개구 -0.15%</b> vs <b>강북 14개구 +0.07%</b></div>
+      </div>
+      <div class="stat">
+        <div class="k">2026 서울 누계 1위 / 최하위</div>
+        <div class="v up">성북 +18.44%</div>
+        <div class="s">주간동향 붙임2 누계표(HWP 직접 파싱)<br><b>강남 -3.61% · 서초 -1.60%</b> · 2025년 같은 주차는 송파 +19.78%·성동 +17.94%</div>
+      </div>
+      <div class="stat">
+        <div class="k">고위험 주담대 위험가중치</div>
+        <div class="v down">최대 4배</div>
+        <div class="s">금융위 보도자료 · 보도시점 12/11 조간<br>주택 25억 초과+LTV 40% 초과 <b>4배</b> · 대출 4억+DSR 35% 초과 3배 · 3주택 2.5배 · <b>2027년 1분기</b></div>
+      </div>
+      <div class="stat">
+        <div class="k">11월 가계대출 (전 금융권)</div>
+        <div class="v up">+5.8조원</div>
+        <div class="s">금융위 보도자료 · 보도시점 12/11 조간<br>전월 +6.4조 · 1~11월 누적 <b>+48.3조</b>(2025년 연간 +38.0조) · <b>집단대출 +1.2→+1.9조</b></div>
+      </div>
+      <div class="stat">
+        <div class="k">서울 아파트 경매 낙찰가율</div>
+        <div class="v down">94.4%</div>
+        <div class="s">지지옥션 11월(12/7 발표)<br>전월 100.1% · <b>1년 9개월 만 최저</b> · 25억 이상 응찰자 <b>7.7 → 1.7명</b></div>
+      </div>
+      <div class="stat">
+        <div class="k">토허제 해제 요청</div>
+        <div class="v down">수도권 15곳</div>
+        <div class="s">아주경제 단독 37곳 전수 취재 · 12/10<br>서울 6곳(강남·송파·용산·광진·노원·도봉) + 경기 9곳 · <b>지정 12월 말 만료</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-soft">
+  <div class="wrap reveal">
+    <span class="eyebrow">이번 주의 구조</span>
+    <h2 class="t">같은 주, 같은 정부가 액셀과 브레이크를 동시에 밟았다</h2>
+    <p class="sub">12월 10일 하루에 <b>부동산원 2주 연속 하락 공표</b>, <b>제5차 주택공급 정례브리핑(미분양 최대 100% 매입확약·통합지원센터)</b>, <b>금융위 가계부채 점검회의(고위험 주담대 위험가중치 4배·지방 스트레스 DSR 연장)</b>, <b>대통령의 정비사업 순차 추진 지시</b>가 모두 나왔다. 두 축이 겨누는 대상이 다르다 — <b>액셀은 수도권 규제지역 중소형 신축(강남3구·용산 제외)</b>, <b>브레이크는 25억 초과·3주택 이상·비거주 1주택자</b>다.</p>
+
+    <div class="compare" style="margin-top:32px">
+      <div class="muted">
+        <span class="pill neutral">꺾인 쪽 · 12/10 공표</span>
+        <div class="srcnum" style="margin-top:16px">-0.05%</div>
+        <div class="srcrow" style="margin-top:18px"><span>서울 아파트 매매 (부동산원 12/7)</span><span>-0.05%</span></div>
+        <div class="srcrow"><span>강남 11개구</span><span>-0.15%</span></div>
+        <div class="srcrow"><span>상승 시군구 (182개 중)</span><span>86 → 79개</span></div>
+        <div class="srcrow"><span>서울 상승거래 비중 (직방 11월)</span><span>51.9 → 48.9%</span></div>
+        <div class="srcrow"><span>서울 경매 낙찰가율 (지지옥션 11월)</span><span>100.1 → 94.4%</span></div>
+        <div class="srcrow"><span>12월 수도권 분양전망 (주산연)</span><span>87.0 → 68.1</span></div>
+        <div class="srcrow"><span>건설 CBSI (건산연 11월)</span><span>70.6 → 70.2</span></div>
+      </div>
+      <div>
+        <span class="pill active">안 꺾인 쪽 · 같은 주</span>
+        <div class="srcnum" style="margin-top:16px">+0.10%</div>
+        <div class="srcrow" style="margin-top:18px"><span>서울 아파트 전세 (부동산원 12/7)</span><span>+0.10%</span></div>
+        <div class="srcrow"><span>서울 전세 연속 상승</span><span>96주</span></div>
+        <div class="srcrow"><span>금천 전세가율 (KB 11월)</span><span>64.5% · 86개월 최고</span></div>
+        <div class="srcrow"><span>전월세전환율 (KB 11월)</span><span>4.33% · 9년 2개월 최고</span></div>
+        <div class="srcrow"><span>11월 가계대출 (금융위)</span><span>+5.8조원</span></div>
+        <div class="srcrow"><span>단기 COFIX (은행연합회)</span><span>3.40 → 3.60%</span></div>
+        <div class="srcrow"><span>10월 건설수주 (건산연)</span><span>+75.1%</span></div>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:30px"><b>⚠️ 기준 주의 — 같은 사실의 셈법이 또 갈렸다.</b> 한국일보는 "역대 최장 <b>94주 연속 상승</b>", 연합뉴스는 "<b>96주 만에 상승을 멈춘</b>"으로 적었다. 전자는 연속 상승 주수, 후자는 오름세 시작 이후 경과 주차다. 이 라인의 누적 기록(92 → 93 → 94주 연속 상승 → 95주차 하락)과 일치하는 것은 <b>한국일보 쪽</b>이며, 본 브리핑은 <b>"94주 연속 상승 종료 후 2주 연속 하락"</b>으로 표기한다.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">1차 출처 전수표 · 4회차 연속</span>
+    <h2 class="t">"서울 역대 최장 상승"과 "강남 연초 누적 -3.61%"가 같은 통계표에 있다</h2>
+    <p class="sub">부동산원 보도자료 첨부 HWP(<b>29,382자</b>)를 파싱해 붙임2 수도권 통계표의 <b>2026년 연초 누계</b>를 뽑았다. <b>언론 보도에 없는 수치</b>이고, 한국일보가 인용한 성북 18.44%와 정확히 일치해 파싱이 검증됐다. 2025년 같은 주차와 나란히 놓으면 <b>순위가 통째로 뒤집혔다</b>.</p>
+
+    <div class="compare" style="margin-top:32px">
+      <div>
+        <span class="pill active">2026년 누계 상위 · 서울</span>
+        <div class="srcrow" style="margin-top:18px"><span>성북 <small>(2025년 +3.15%)</small></span><span>+18.44%</span></div>
+        <div class="srcrow"><span>서대문 <small>(+4.47%)</small></span><span>+15.63%</span></div>
+        <div class="srcrow"><span>구로 <small>(+3.11%)</small></span><span>+14.21%</span></div>
+        <div class="srcrow"><span>강서 <small>(+4.46%)</small></span><span>+14.10%</span></div>
+        <div class="srcrow"><span>노원 <small>(+1.76%)</small></span><span>+14.01%</span></div>
+        <div class="srcrow"><span>동대문 <small>(+3.87%)</small></span><span>+13.99%</span></div>
+        <div class="srcrow"><span>관악 <small>(+3.50%)</small></span><span>+13.67%</span></div>
+        <div class="srcrow"><span><b>동북권 전체</b> <small>(+4.30%)</small></span><span>+13.15%</span></div>
+      </div>
+      <div class="muted">
+        <span class="pill neutral">2026년 누계 하위 · 서울</span>
+        <div class="srcrow" style="margin-top:18px"><span>강남 <small>(2025년 +12.90%)</small></span><span>-3.61%</span></div>
+        <div class="srcrow"><span>서초 <small>(+13.20%)</small></span><span>-1.60%</span></div>
+        <div class="srcrow"><span>송파 <small>(+19.78%)</small></span><span>+1.69%</span></div>
+        <div class="srcrow"><span>용산 <small>(+12.18%)</small></span><span>+3.95%</span></div>
+        <div class="srcrow"><span>강동 <small>(+11.76%)</small></span><span>+6.69%</span></div>
+        <div class="srcrow"><span>동작 <small>(+9.91%)</small></span><span>+7.08%</span></div>
+        <div class="srcrow"><span>양천 <small>(+12.25%)</small></span><span>+7.48%</span></div>
+        <div class="srcrow"><span><b>동남권 전체</b> <small>(+14.79%)</small></span><span>+0.46%</span></div>
+      </div>
+    </div>
+
+    <p class="sub" style="margin-top:30px"><b>전세 누계도 같은 방향이다.</b> 성북 <b>+17.43%</b> · 노원 +16.43% · 도봉 +13.49% · 강북 +12.74% vs <b>강남 +3.33% · 서초 +3.38%</b> · 용산 +5.93%. 매매만의 현상이 아니라 <b>수요 자체가 외곽으로 이동한 결과</b>다. 11/27 회차 기록(성북 +18.15% · 강남 -2.90% · 서초 -1.09%)과 비교하면 2주 만에 <b>강남 -0.71%p · 서초 -0.51%p</b>로 마이너스가 더 깊어졌다.</p>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap reveal">
+    <span class="eyebrow on-dark">판독과 복원</span>
+    <h2 class="t">후보 47건 중 27건이 떨어졌고, <b>27건 전부를 되살렸다</b> — 중복 판정 오판은 아홉 회차 연속</h2>
+    <p class="sub">Jev가 채택한 20건 중 10건이 1차 출처다. 제외 27건을 리더가 전부 복원했다 — <b>중복 오판 2 · 기간 외 18 · 우선순위 미달 7</b>. 중복 2건은 <b>모두 오판</b>이었고 둘 다 같은 앵커(민간택지 미분양 매입확약)에 흡수됐다. '주택'·'2027/2028'·'%'·'확대/연장' 같은 짧은 공통 토큰이 성격이 다른 정책을 묶는다 — 11/21·12/04와 같은 패턴이고 <b>후보 47건(40건 미만 구간)인데도 발생했다</b>.</p>
+
+    <div class="bar" title="판독 분포">
+      <i style="width:42.6%;background:var(--orange)" title="Jev 채택 20건"></i>
+      <i style="width:57.4%;background:var(--green)" title="리더 복원 27건"></i>
+    </div>
+    <div class="meta-row" style="margin-top:18px">
+      <span class="tag">Jev 채택 20건 (42.6%)</span>
+      <span class="tag">리더 복원 27건 (57.4%)</span>
+      <span class="tag">미복원 0건</span>
+    </div>
+
+    <div class="compare" style="margin-top:34px">
+      <div class="muted">
+        <span class="pill neutral">중복 2건 — 모두 오판</span>
+        <div class="srcrow" style="margin-top:18px"><span>지방 스트레스 DSR 연장 <small>→ 미분양 매입확약으로 묶임</small></span><span>우선순위 81</span></div>
+        <div class="srcrow"><span>빌라·오피스텔 주택 수 제외 특례 <small>→ 같은 앵커</small></span><span>48</span></div>
+        <div class="srcrow"><span>오판 연속 회차</span><span>9회차</span></div>
+        <div class="srcrow"><span>후보 수</span><span>47건 (40건 미만)</span></div>
+      </div>
+      <div class="muted">
+        <span class="pill neutral">복원한 우선순위 미달 상위</span>
+        <div class="srcrow" style="margin-top:18px"><span>대통령 "정비사업 순차 추진·공공 반쯤 강제 연구"</span><span>30</span></div>
+        <div class="srcrow"><span>국세청 탈세혐의자 84명 세무조사</span><span>30</span></div>
+        <div class="srcrow"><span>신촌 빌딩 감정가 49.1% 낙찰</span><span>21</span></div>
+        <div class="srcrow"><span>2차 공공기관 이전 종전부동산 미확정</span><span>14</span></div>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:30px;border-left-color:var(--green);background:rgba(120,140,93,0.12)"><b>복원률 100%가 뜻하는 것.</b> 11/6 회차는 "복원률이 높으면 창이 좁다"로 읽었지만 이번에는 성립하지 않는다. 구글뉴스 RSS <b>614건</b>에서 리더가 관련성 점수로 미리 47건을 골라 후보를 만들었기 때문에 탈락분도 대부분 복원 가치가 있었다. <b>후보 생성 방식이 바뀌면 복원률의 의미도 바뀐다.</b></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">2일 창 결손 · 열두 회차 연속</span>
+    <h2 class="t">결손 원인이 전부 '공시 주기'로 특정됐다 — 그리고 금리 축은 처음 메워졌다</h2>
+    <p class="sub">12/04 회차는 "<b>금리 축은 1차 출처로도 못 메운다</b>"고 적었다. 이번에는 메웠다 — 금융위 <b>11월 가계대출 동향</b>이 보도시점 12/11 조간으로 창에 들어왔기 때문이다. 즉 금리 축 결손은 구조적 한계가 아니라 <b>금융위 가계대출 발표일(매월 10일 전후)이 창에 걸리는지</b> 여부다. 반면 경매·분양은 이번에도 복원 없이는 0건이었다.</p>
+
+    <table class="tbl">
+      <thead><tr><th>축</th><th>기간 내 채택</th><th>결손 원인 (공시 주기)</th></tr></thead>
+      <tbody>
+        <tr><td><b>금리·거시</b></td><td>2건 — 금융위 가계대출 <b>1차 출처</b> + 은행권 보도</td><td>주담대 평균금리 <b>매월 하순</b> · 단기 COFIX <b>매주 수요일(12/9)</b> → 둘 다 창 밖</td></tr>
+        <tr><td><b>경매</b></td><td>1건 — 정부 브리핑의 경매 지표</td><td>지지옥션 월간 보고서 <b>매월 초(12/7)</b> → 창 밖</td></tr>
+        <tr><td><b>분양·청약</b></td><td>2건</td><td>주산연 분양전망지수 <b>매월 초(12/8)</b> → 창 밖</td></tr>
+        <tr><td>정책·규제</td><td>8건 (1차 출처 6건)</td><td>결손 없음 — 12/10 하루에 발표가 집중</td></tr>
+        <tr><td>시장 동향</td><td>7건 (1차 출처 3건)</td><td>결손 없음 — 부동산원 목요일 발표가 창에 들어옴</td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub" style="margin-top:28px"><b>1차 출처 6곳에서 직접 수집했다</b> — 국토교통부 보도자료(m_71)·참고설명자료(m_72), 금융위원회, 한국부동산원(HWP 전문), 전국은행연합회, 한국은행, 국세청. 국토부는 <b>4회차 연속</b>, 부동산원 HWP 전문 파싱도 <b>4회차 연속</b>, 금융위는 <b>6회차 연속</b> 성공이다. 이번에 <b>한국은행 금통위 일정 페이지를 신규 확보</b>해 <b>2026년 통화정책방향 회의 8회 전수(1/15·2/26·4/10·5/28·7/16·8/27·10/22·11/26)</b>를 실측했다 — <b>12월 회의는 없다</b>. 11/21 회차의 "존재하지 않는 금통위" 함정을 구조적으로 막는 경로다.</p>
+  </div>
+</section>
+
+<section class="bg-soft">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">카드 37개 · 채택 20 + 복원 27</span>
+      <h2 class="t">판독 결과와 복원 내역</h2>
+      <p class="sub">막대 길이는 우선순위(0~100). <b style="color:var(--green)">왼쪽 테두리가 초록인 카드는 리더가 복원한 항목</b>이다. ⚠️ 표시는 집계기관·기준일이 명시되지 않았거나 1차 출처 확인이 필요한 수치다.</p>
+    </div>
+
+    <div class="chip-group" style="margin-top:26px" role="tablist" id="chips">
+      <button class="chip active" data-f="all">전체 37</button>
+      <button class="chip" data-f="policy">정책·규제 11</button>
+      <button class="chip" data-f="market">시장 동향 9</button>
+      <button class="chip" data-f="rate">금리·거시 5</button>
+      <button class="chip" data-f="region">지역·정비 4</button>
+      <button class="chip" data-f="supply">분양·청약 4</button>
+      <button class="chip" data-f="auction">경매 4</button>
+    </div>
+
+    <div class="newsgrid" id="grid">
+
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 94 · 영향도 4.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">내년도 종부세 개편 — 공제 기준이 '보유'에서 <b>'거주'</b>로</div>
+        <div class="why">12월 2일 국회를 통과한 2027년도 세법개정안. ① 기본·세액공제 기준 <b>보유 → 거주</b> ② 공정시장가액비율 <b>60% → 70~80%</b> ③ 주택 가액 기준 세율 일원화. <b>내년 부과 고지부터 적용</b>된다. 실거주 1세대 단독명의 1주택은 기본공제가 <b>12억 → 14억원</b>으로 올라 공시가격 약 20억원까지 세부담이 줄고, 부부 공동명의는 신설 기준(단독 14억 초과·그 외 <b>9억 초과</b>)으로 18억 주택을 50:50 보유하면 과세 대상에서 빠진다. 반대로 <b>비거주 1주택자·초고가 1주택자·다주택자</b>는 늘어난다. 세무사 시뮬레이션(공시가 상승률 0% 가정·농특세 포함)은 10년 보유 시가 40억·공시가 30억 아파트에 실거주하지 않는 경우 <b>3배 넘게</b> 뛴다고 제시했다 — <b>추정치</b>다.</div>
+        <div class="meter"><i style="width:94%"></i></div>
+        <div class="src"><span class="tag">조선일보 (T2) · 2026-12-10 · 근거 법령은 12/2 국회 통과</span><span class="note">Jev 1위 · 수치·기준일 없음 플래그</span></div>
+      </article>
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 86 · 영향도 3.2/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name"><b>민간택지 미분양 매입확약</b> — 분양가·감정가 중 낮은 금액의 최대 100% 매입</div>
+        <div class="why">LH 매입확약 대상을 공공택지에서 <b>지방공사 공공택지·민간택지까지</b> 확대하고 매입기준을 공표했다. 대상은 <b>수도권 규제지역</b> 내 2028년까지 착공 가능한 아파트·연립 전용 <b>30~85㎡</b>이고 <b>분양가상한제 적용지역(강남3구·용산)은 제외</b>된다. 확약가격은 분양가·감정평가액 중 <b>낮은 금액</b> 기준 미분양률별 <b>85~89%</b>, 여기에 조기착공('27상 <b>+6%p</b>/'27하 +4%p/'28상 +2%p)·조기접수('27.3월까지 +2%p)·세대수(300↑ +1%p/500↑ +2%p/750↑ +3%p)를 더해 <b>최대 100%</b>. 매입주택은 공적주택으로 공급하고 매입심의위원회가 분양가 적정성을 평가한다.</div>
+        <div class="meter"><i style="width:86%"></i></div>
+        <div class="src"><span class="tag">국토교통부 보도자료 856번 (T1) · 보도시점 2026-12-10(목) 14:00 · PDF 전문</span><span class="note">1차 출처 · 동일사건 3건 통합</span></div>
+      </article>
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 84 · 영향도 3.2/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>고위험 주담대 자본규제 강화</b> — 은행 위험가중치 최대 4배 (2027.1분기)</div>
+        <div class="why">8월 13일 금융 종합대책 후속조치. 현행은 만기일시상환·거치식을 고위험으로 보고 RW를 약 2~2.5배 올리지만 <b>해당 잔액이 미미해 실효성이 없다는 한계를 금융위가 직접 인정</b>했다. 개편안은 ❶<b>고액·고DSR</b>(대출액 4억 초과 + DSR 35% 초과) <b>3배</b> ❷<b>고가·고LTV</b>(주택 25억 초과+LTV 40% 초과 <b>4배</b> / 15억 초과+40% 초과 3배 / 15억 이하+60% 초과 2배) ❸<b>다주택</b>(3주택 이상) <b>2.5배</b>. <b>내부등급법 은행</b>에 적용하며 신규 취급액뿐 아니라 <b>잔액에도</b> 적용한다(다주택은 신규만). 보통주 자본비율 평균 <b>-3bp</b> 하락 추정. 시행세칙 개정 후 <b>2027년 1분기 업무보고서부터</b>, 가계부채 시스템리스크 완충자본(SSyRB)도 같은 분기 시범운영.</div>
+        <div class="meter"><i style="width:84%"></i></div>
+        <div class="src"><span class="tag">금융위원회 보도자료 (T1) · 보도시점 2026-12-11(금) 조간 · PDF 전문</span><span class="note">1차 출처 · 이번 주 최대 규제</span></div>
+      </article>
+      <article class="card restored" data-c="policy">
+        <div class="top"><span class="impact">우선순위 81 · 영향도 3.0/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">지방 주담대, 2027년 상반기도 <b>2단계 스트레스 DSR</b> — 세 번째 연장</div>
+        <div class="why">금융위는 가계부채 영향과 지방 부동산·건설경기를 감안해 <b>지방(규제지역 외) 주담대</b>에 2027.1.1~6.30에도 2단계를 적용한다고 밝혔다. 2025년 7월 3단계 시행 때 유예한 이후 <b>두 번 연장(~2026.12.31)에 이은 세 번째</b>다. 수도권·규제지역은 스트레스 금리 하한 <b>3.0%</b>·기본 적용비율 3단계 <b>100%</b>, 지방은 <b>1.5%</b>·2단계 <b>50%</b>. 대출유형별 적용비율은 <b>12월 말 은행연합회 고시 예정</b>. 스트레스 금리는 한국은행 가계대출 신규취급 가중평균금리의 과거 5년 최고(2022.12월 <b>5.64%</b>)와 현재 금리 차이로 산정해 매년 6·12월 발표한다.</div>
+        <div class="meter"><i style="width:81%"></i></div>
+        <div class="src"><span class="tag">금융위원회 보도자료 (T1) · 보도시점 2026-12-11(금) 조간</span><span class="note">리더 복원 — Jev 중복 오판(앵커: 미분양 매입확약)</span></div>
+      </article>
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 73 · 영향도 2.7/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name"><b>주택공급 통합지원센터 12/11 출범</b> · 정비사업 현장밀착지원</div>
+        <div class="why">제5차 주택공급 정례브리핑. <b>통합지원센터</b>는 국토부·금융위 기능을 통합하고 지방정부·금감원·HUG·HF가 참여해 인허가부터 금융까지 원스톱 지원한다(애로 접수 콜센터 1599-0001). <b>한국부동산원 현장밀착지원체계</b>는 서울 5개 권역(도심·동북·서북·서남·동남)과 경인 3개 권역에 전담팀을 두고, <b>공사비 증액 협상은 통상 6개월~1년 이상 걸리는데 협상 단계부터 참여하면 2~3개월 단축</b>, <b>1,000세대 기준 사업장당 약 30억원</b> 금융비용 절감을 기대한다고 적었다. <b>12월 중 서울 성북구·경기 안양시 시범운영</b> 후 내년 본격 시행. <b>12월 말 「주택공급 디지털 상황판」 공개.</b></div>
+        <div class="meter"><i style="width:73%"></i></div>
+        <div class="src"><span class="tag">국토교통부 보도자료 856번 (T1) · 보도시점 2026-12-10(목) 14:00 · PDF 전문</span><span class="note">1차 출처 · Jev confidence 0.7 미만</span></div>
+      </article>
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 60 · 영향도 2.2/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">전세사기피해자등 <b>472건</b> 추가 결정 — 누적 42,511건</div>
+        <div class="why">특별법 시행 이후 누적 <b>42,511건</b> 결정, 주거·금융·법률 지원 <b>87,236건</b>, LH 피해주택 매입 <b>12,301호</b>. <b>엠바고 판정</b>: 게시판 등록일은 12/9 11:00이지만 첨부 파일명이 <code>261210(조간)</code>이다 — 11/27·12/04 회차에서 확립한 "<b>첨부 PDF 첫 줄의 보도시점만이 정확한 공개일</b>" 원칙이 또 적용됐다. 등록일로 판정하면 기간 밖으로 잘못 떨어진다.</div>
+        <div class="meter"><i style="width:60%"></i></div>
+        <div class="src"><span class="tag">국토교통부 보도자료 854번 (T1) · 보도시점 2026-12-10(목) 조간</span><span class="note">1차 출처 · 엠바고 자료</span></div>
+      </article>
+      <article class="card restored" data-c="policy">
+        <div class="top"><span class="impact">우선순위 48 · 영향도 2.0/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name">소형 신축 빌라·오피스텔 <b>주택 수 제외 특례 2028년 말까지</b> 연장 추진</div>
+        <div class="why">2027년 말 종료 예정이던 특례를 <b>1년 연장</b>하는 방안이 추진된다. 전용 <b>60㎡ 이하</b>·취득가격 요건 충족 신축 소형 주택이 대상으로, 적용 시 다주택 중과세율 8% 대신 <b>1%</b>가 적용된다는 것이 기사의 설명이다. <b>⚠️ 정확한 가액 기준·개정 형식(법률/시행령)·시행일이 기사에 없어 기획재정부·행정안전부 1차 출처 확인이 필요하다.</b> 주의: <b>주택 수 제외는 취득세·양도세 산정 혜택이고 종부세·대출 규제 면제가 아니다.</b></div>
+        <div class="meter"><i style="width:48%"></i></div>
+        <div class="src"><span class="tag">경제시그널 (T3) · 2026-12-10</span><span class="note">리더 복원 — Jev 중복 오판 · 1차 출처 확인 필요</span></div>
+      </article>
+      <article class="card" data-c="policy">
+        <div class="top"><span class="impact">우선순위 44 · 영향도 2.2/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">[단독] <b>수도권 15곳이 토지거래허가구역 해제를 요청</b>했다</div>
+        <div class="why">2025년 10·15 대책에 따른 아파트 토허구역 지정이 <b>2026년 12월 말 만료</b>된다. 서울 25개 자치구와 경기 12곳 등 <b>37곳 전수 취재</b> 결과 <b>15곳(40.5%)이 해제 의견</b>, 2곳이 재지정 의견, 5곳 무의견, 15곳 미표명. <b>서울 해제 6곳</b>: 강남·송파·용산·광진·노원·도봉 / <b>재지정 2곳</b>: 영등포·종로. <b>경기 해제 9곳(12곳 중 75%)</b>: 수원 장안·팔달, 성남 분당·수정·중원, 용인 수지, 과천·하남·의왕 — 재지정 의견 <b>없음</b>. 해제 요청 15곳 중 <b>11곳은 8~10월 거래량이 대책 이전 3개월보다 감소</b>했고 용산·광진·과천·분당은 <b>절반 이상</b> 줄었다. 최근 3개월 매매가는 <b>강남 -4.60%·송파 -3.17%</b> vs <b>노원 +3.47%·도봉 +3.83%</b>. 국토부 집계 서울 갭투자 비중은 2025년 10월 37.9% → 2026년 8월 <b>6.1%</b>. 경기도는 12/11까지 취합 후 <b>다음 주 국토부 전달</b>.</div>
+        <div class="meter"><i style="width:44%"></i></div>
+        <div class="src"><span class="tag">아주경제 단독 (T3) · 2026-12-10</span><span class="note">1차 출처 확인 필요 · 이번 달 최대 변수</span></div>
+      </article>
+      <article class="card restored" data-c="policy">
+        <div class="top"><span class="impact">우선순위 30 · 영향도 1.8/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">이재명 대통령 "재건축·재개발 몰리면 전월세 불안 … <b>공공개발 '반쯤 강제' 연구</b>"</div>
+        <div class="why">12월 9일 쪽방촌 방문과 12월 10일 수석·보좌관 회의에서 ① 정비사업이 일시에 몰리면 <b>이주 수요로 전월세 시장에 문제</b>가 생기므로 "시계열적으로 안정적으로 배치"하는 <b>순차 정비</b> 주문 ② 공공이 정비사업을 맡도록 <b>"반쯤 강제"하는 방안 연구</b> 지시 ③ "부동산 정책의 제1 목표는 국민 주거 안정" ④ "<b>강남 등 집값 하락세 확산</b>, 급격한 변동 가능성에 유의". 국토부는 "이주 시기가 몰리면 지자체와 협의해 조정"하겠다고 호응했다. 같은 주 정부가 통합지원센터로 정비사업을 <b>가속</b>한다고 발표한 것과 합쳐 읽으면 <b>"사업은 빨리, 이주는 분산"</b>이다. 실무적으로 <b>관리처분~이주 단계 사업장의 일정 불확실성이 커진다.</b> "반쯤 강제"는 <b>연구 지시 단계이며 확정 제도가 아니다.</b></div>
+        <div class="meter"><i style="width:30%"></i></div>
+        <div class="src"><span class="tag">동아일보 12/10 조간 · 뉴시스·서울경제·쿠키뉴스 12/9</span><span class="note">리더 복원 — 우선순위 30(컷오프 35 미달) · 이번 주 최대 정책 신호</span></div>
+      </article>
+      <article class="card restored" data-c="policy">
+        <div class="top"><span class="impact">우선순위 30 · 영향도 1.6/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">국세청, 재개발·재건축·신규택지 <b>탈세혐의자 84명</b> 세무조사</div>
+        <div class="why">대상 84명은 <b>알박기 대가 탈루 20명 · 기획부동산 22개 업체 · 이축권·이주자택지 거래 35명 · 토지보상금 편법증여 7명</b>. 경기 반도체 벨트에서 토지 소유자가 토지대금 200여억원과 <b>별도로 100여억원대 알박기 대가</b>를 배우자 법인 허위 용역계약으로 우회 수령한 혐의. 기획부동산 22개 중 <b>10개는 개인 소유 도로를 사들여 "입주권·현금보상 가능"으로 광고하며 지분을 쪼개 판 '골목길 쪼개기'</b> 업체다. 서울 서초·은평에서는 재개발구역 인접 골목길을 매입가의 <b>3~4배</b>로 팔고 미지급 수수료 약 40억원을 비용 처리한 업체도 포함. <b>구역 주변 도로·골목길 지분 매입은 입주권으로 연결되지 않는다</b>는 것을 국세청이 조사 대상으로 못 박았다.</div>
+        <div class="meter"><i style="width:30%"></i></div>
+        <div class="src"><span class="tag">국세청 자산과세국 브리핑 · 2026-12-09</span><span class="note">리더 복원 — 기간 외 + 우선순위 미달</span></div>
+      </article>
+      <article class="card restored" data-c="policy">
+        <div class="top"><span class="impact">우선순위 14 · 영향도 1.2/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">[해명] 2차 공공기관 지방이전 — <b>종전부동산 처리 방안 "확정된 바 없다"</b></div>
+        <div class="why">국토부 혁신도시정책총괄과가 2차 공공기관 지방이전 계획의 <b>발표 시기와 종전부동산 처리 방안 모두 확정되지 않았다</b>고 해명했다. 종전부동산은 이전 기관이 보유한 기존 부지·건물로 <b>대규모 개발 가능 토지</b>이므로 처리 방안은 해당 지역 시장에 직접 영향을 준다. 다만 이 자료가 확인해 주는 것은 <b>"아직 결정되지 않았다"</b>는 사실뿐이다. <b>보도자료(m_71)가 아니라 참고·설명자료(m_72)</b>에 올라왔다 — 11/21 회차에서 m_72를 추가 1차 출처로 확보한 결정이 또 유효했다.</div>
+        <div class="meter"><i style="width:14%"></i></div>
+        <div class="src"><span class="tag">국토교통부 참고·설명자료 345번 (T1) · 2026-12-10 09:17</span><span class="note">리더 복원 — 우선순위 14</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 55 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>서울 아파트 매매 -0.05%</b> — 2주 연속 하락, 낙폭 4배로 확대</div>
+        <div class="why">부동산원 12월 1주(12.7 기준). 전국 매매 <b>+0.02%</b>·전세 <b>+0.07%</b>, 서울 매매 <b>-0.01% → -0.05%</b>, 서울 전세 <b>+0.09% → +0.10%</b>. <b>강북 14개구 +0.07%</b> vs <b>강남 11개구 -0.15%</b>. 송파 <b>-0.58%</b>(잠실·신천동)·강남 <b>-0.38%</b>(압구정·대치동)·서초 -0.23%(낙폭 <b>축소</b>)가 하락을 주도하고 성동 -0.06%·마포 -0.04%로 <b>한강벨트까지 확산</b>했다. 반면 노원 +0.20%·도봉 +0.18%·중랑 +0.11%는 상승 유지. 경기는 +0.15% → <b>+0.10%</b>로 둔화, 인천 -0.02%. <b>공표 182개 시군구 중 상승 86→79개로 감소, 보합 12→22개로 급증.</b> 전세는 도봉 +0.30%·금천 +0.23%·노원 +0.22%가 높았다.</div>
+        <div class="meter"><i style="width:55%"></i></div>
+        <div class="src"><span class="tag">한국부동산원 보도자료 1122번 (T1) · 보도일시 2026-12-10(목) 14:00 · HWP 전문 29,382자</span><span class="note">1차 출처 · 4회차 연속 전문 파싱</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 55 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>정부 브리핑이 경매 지표를 시장 진단 근거로 썼다</b> — 이 라인 최초</div>
+        <div class="why">제5차 주택공급 정례브리핑 보도자료는 "서울 주택시장은 강남권에서 시작된 하락세가 한강벨트와 경기 일부로 확산되고 강북권 상승폭도 둔화되는 등 <b>하향 안정 지표가 강화</b>되고 있다"고 진단하며, 근거로 <b>서울 아파트 경매건수·매각가율 추이 그래프</b>를 직접 제시했다. 법원경매정보 기준 서울 아파트 경매건수는 '26.11월 <b>328건</b>(고점 '24.10월 429건, 저점 '26.2월 130건)으로 올해 초부터 증가, <b>매각가율은 '26.11월 97.8%</b>(고점 '21.6월 117.2%, '26.1월 105.8%, 저점 '22.12월 74.2%)로 올해 초부터 하락 전환. <b>⚠️ 같은 달·같은 자산군인데 지지옥션 서울 낙찰가율 94.4%와 3.4%p 차이</b>가 난다 — 집계기관을 반드시 병기해야 한다(기준 병기 원칙 8번째 적용).</div>
+        <div class="meter"><i style="width:55%"></i></div>
+        <div class="src"><span class="tag">국토교통부 보도자료 856번 (T1) · 2026-12-10 · 출처 표기 '법원경매정보'</span><span class="note">1차 출처 · 13회차 중 처음</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 54 · 영향도 1.9/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">1차 출처 전수표 — <b>성북 +18.44%</b> vs <b>강남 -3.61%</b>, 동남권은 +0.46%</div>
+        <div class="why">주간동향 보도자료 붙임2 통계표를 전수 파싱한 <b>언론 보도에 없는 수치</b>다. 2026년 서울 매매 연초 누계 1위는 <b>성북 +18.44%</b>(2025년 +3.15%), 이어 서대문 +15.63%·구로 +14.21%·강서 +14.10%·노원 +14.01%. 반대로 <b>강남 -3.61%·서초 -1.60%는 연초 누적이 마이너스</b>이고 송파는 <b>+1.69%</b>에 그친다 — 2025년 같은 주차에 송파는 <b>+19.78%</b>, 성동 +17.94%였다. 권역으로는 <b>동남권 2025년 +14.79% → 2026년 +0.46%</b>, <b>동북권 +4.30% → +13.15%</b>로 역전됐다. 전세 누계도 성북 +17.43%·노원 +16.43% vs 강남 +3.33%·서초 +3.38%로 같은 방향 — <b>매매만의 현상이 아니라 수요 자체가 외곽으로 이동했다.</b> 11/27 회차(성북 +18.15%·강남 -2.90%·서초 -1.09%) 대비 2주 만에 <b>강남 -0.71%p·서초 -0.51%p</b>로 마이너스가 깊어졌다. 한국일보가 인용한 성북 18.44%와 일치해 파싱이 검증됐다.</div>
+        <div class="meter"><i style="width:54%"></i></div>
+        <div class="src"><span class="tag">한국부동산원 주간동향 붙임2 (T1) · 12.7 기준 · HWP 직접 파싱</span><span class="note">1차 출처 · 전수표 4회차 연속</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 52 · 영향도 2.1/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">"94주 연속"인가 "96주 만"인가 — <b>같은 사실의 셈법이 또 갈렸다</b></div>
+        <div class="why"><b>한국일보</b>: "역대 최장 <b>94주 연속 상승</b>세를 이어갔던 서울 아파트값" (연속 상승 주수). <b>연합뉴스</b>: "직전 주 0.01% 내리며 <b>96주 만에 상승을 멈춘</b> 데 이어" (오름세 시작 이후 경과 주차). 이 라인의 누적 기록(<b>92 → 93 → 94주 연속 상승 → 95주차에 하락</b>)과 일치하는 것은 <b>한국일보 쪽</b>이다. 12/04 회차에서 같은 숫자가 7가지로 갈렸고 연합뉴스 원문이 "마지막 하락 이후 140주 / 오름세 시작 이후 96주" 두 기준을 함께 적어 원인을 밝혔다. <b>본 리포트는 "94주 연속 상승 종료 후 2주 연속 하락"으로 표기한다.</b> 전세는 <b>96주 연속 상승</b>(한국일보)이고, 12/8자 시사저널의 "95주째"는 11/30 기준 데이터여서 모순이 아니다.</div>
+        <div class="meter"><i style="width:52%"></i></div>
+        <div class="src"><span class="tag">한국일보 · 연합뉴스 (T2) · 2026-12-10 · 양쪽 원문 fetch 대조</span><span class="note">기준 병기 원칙 7번째 적용</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 50 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>분당이 2025년 3월 이후 처음 하락 전환</b>했다 — 과천도 함께</div>
+        <div class="why">강남3구발 약세가 한강벨트로 번지는 경로가 데이터로 확인됐다. 강동 -0.09%(<b>5주 연속</b>)·동작 -0.07%(4주째)·성동 -0.06%(<b>5주째</b>)·용산 -0.04%(4주째)·마포 -0.04%(2주째). 성북은 <b>+0.05%</b>까지 상승폭을 축소했다. 경기에서는 <b>성남 분당구 -0.02%가 2025년 3월 첫째 주 이후 처음 하락 전환</b>했고 <b>과천 -0.02%</b>도 약세로 돌아섰다(군포 +0.45%·의왕 +0.37%·수원 장안 +0.35%는 강세, 이천 -0.39%). 하방 요인은 <b>세제개편에 따른 세부담 증가</b>와 <b>재초환 부담금 우려</b> — 양도세 장특공제를 거주 기간 중심으로 바꾼 개정안이 국회를 통과하며 <b>양도차익을 미리 확정하려는 고가주택 매도 물량이 지속 출회</b>됐다. 우리은행 남혁우 연구원: "갈아타기 목적 선매수 수요자의 급매물 출회로 가격 조정이 서울 중상위권을 넘어 <b>경기 인기 지역으로 확대되는 국면</b>".</div>
+        <div class="meter"><i style="width:50%"></i></div>
+        <div class="src"><span class="tag">연합뉴스 (T2) · 2026-12-10 14:00 · 원문 fetch</span><span class="note">원문 대조 완료</span></div>
+      </article>
+      <article class="card" data-c="market">
+        <div class="top"><span class="impact">우선순위 49 · 영향도 1.9/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>금천 전세가율 64.5%</b> — 86개월 만에 최고, 서울 전세 거래 28.1% 급감</div>
+        <div class="why"><b>KB부동산 11월</b>: 금천 <b>64.5%</b>(2019년 9월 64.9% 이후 86개월 최고, 서울 평균 50.4%보다 14.1%p 높음)·강북 63.3%·중랑 61.4%·도봉 60.3%가 모두 60% 초과. 동대문·서대문은 집값이 더 올라 <b>전세가율 역대 최저</b>. <b>부동산원 기준 올해 누적</b>: 서울 전세 <b>+9.7%</b> > 매매 <b>+8.9%</b>(금천은 매매 +9.8% vs 전세 +12.0%). <b>국토부 실거래가</b>: 1~11월 서울 아파트 전세 거래 <b>10만1,287건</b> — 전년 14만844건 대비 <b>-28.1%</b>. 2025년 10월 서울 전역 토허제 지정으로 실거주 의무가 생기며 전세를 낀 매물이 사라진 영향. 11월 서울 전세 <b>중위</b>가격 6억5,000만원(+13.2% YoY). <b>과거에는 전세가율 상승이 갭투자를 불러 매매가를 밀었는데, 토허제로 그 경로가 막혀 상승 부담이 세입자에게만 쌓인다.</b></div>
+        <div class="meter"><i style="width:49%"></i></div>
+        <div class="src"><span class="tag">조선비즈 (T2) · 2026-12-10 · KB부동산·부동산원·국토부 실거래가 인용</span><span class="note">원문 fetch · 기관별 기준 병기</span></div>
+      </article>
+      <article class="card restored" data-c="market">
+        <div class="top"><span class="impact">우선순위 50 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>전월세전환율 4.33%</b> — 9년 2개월 만 최고, 월세 1년 새 연 370만원 증가</div>
+        <div class="why"><b>KB부동산 11월</b> 서울 아파트 전월세전환율 <b>4.33%</b> — 2017년 9월(4.33%) 이후 9년 2개월 최고. 2021년 11월 3.13% 저점 → 2023년 4%대 → 올해 7월 4.24%에서 <b>넉 달 연속 상승</b>. 강북 14개구 4.40%·강남 11개구 4.26%·<b>경기 5.15%·인천 5.52%</b>. 11월 서울 <b>평균</b> 전세가격 7억3,607만원(+11.3% YoY), 전액 월세 환산 시 월 265만6,000원으로 <b>1년 전보다 연 370만원</b> 증가. 한국은행이 올해 세 차례 올려 기준금리가 2.50% → <b>3.25%</b>가 된 것이 배경이다. <b>⚠️ 같은 KB 자료인데 조선비즈는 중위 6억5,000만원, 서울경제는 평균 7억3,607만원을 인용했다</b> — 전환율 계산에 쓰인 것은 평균값이다. 평균·중위를 섞으면 없는 추세가 생긴다.</div>
+        <div class="meter"><i style="width:50%"></i></div>
+        <div class="src"><span class="tag">서울경제 (T2) · 2026-12-08 (지면 12/9) · KB부동산 인용</span><span class="note">리더 복원 — 기간 외 · 평균/중위 기준 주의</span></div>
+      </article>
+      <article class="card restored" data-c="market">
+        <div class="top"><span class="impact">우선순위 50 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>서울 상승거래 비중 48.9%</b> — 6개월 만에 절반 아래, 강남3구는 38%</div>
+        <div class="why">직방이 국토부 실거래가를 분석한 결과 11월 서울 아파트 상승거래(직전 거래보다 높은 가격) 비중은 <b>48.9%</b>, 전월 51.9%에서 3%p 하락. <b>5개월 연속 감소</b>이며 절반 미달은 5월 이후 6개월 만이다. <b>강남3구 7월 55.7% → 11월 38%</b>(넉 달 연속 하락), <b>한강벨트 6개구(마포·용산·성동·광진·동작·강동) 60.2% → 47.8%</b>(-12.4%p). 반면 경기 규제지역 12곳(과천·광명·분당·수원 영통 등) <b>51.2%</b>, 2026년 7월 추가 지정 화성 동탄 <b>58.4%</b>·용인 기흥 57.6%·구리 53.4%로 모두 절반 초과. 경기 비규제지역은 44.5%로 5월 이후 최저. <b>지수(-0.05%)보다 거래 단위 데이터가 더 빠르게 꺾였다</b> — 강남3구 38%는 <b>거래 10건 중 6건이 직전보다 싸게 팔린다</b>는 뜻이다.</div>
+        <div class="meter"><i style="width:50%"></i></div>
+        <div class="src"><span class="tag">중앙일보 (T2) · 2026-12-08 · 직방·국토부 실거래가</span><span class="note">리더 복원 — 기간 외 · 원문 fetch</span></div>
+      </article>
+      <article class="card restored" data-c="market">
+        <div class="top"><span class="impact">우선순위 43 · 영향도 1.9/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">보조 지표 3건 — 호가·구매력·전망 (⚠️ 전부 집계 기준 미표기)</div>
+        <div class="why"><b>① 서울 호가</b>(아주경제 12/9, 복원): 아파트 <b>10곳 중 6곳 호가 하락</b>, 직전까지 오르던 단지 중 <b>65%</b>도 상승 정지. 호가는 실거래 지수보다 선행하므로 <b>12월 중순~1월 지수에 추가 하락이 반영될 가능성</b>을 시사한다. <b>② 중산층 주택구매력</b>(매일경제 12/10, Jev 채택): <b>역대 최저</b> — 집값 상승이 소득 증가를 크게 앞질렀다. 집계기관·지표명·기준 시점 미표기로 <b>방향만 기록한다</b>. <b>③ 내년 집값 전망</b>(뉴시스 12/9, 복원): 특정 전문가가 "파멸적 하락, 15억 아파트가 7억까지" 전망 — <b>개인 전망이며 확정 사실이 아니다</b>. 같은 주 주산연은 내년 수도권 집값 <b>상승</b> 전망을 유지했고 정부는 "하향 안정"으로 진단해 <b>세 주체 방향이 모두 다르다</b>.</div>
+        <div class="meter"><i style="width:43%"></i></div>
+        <div class="src"><span class="tag">아주경제·매일경제·뉴시스 · 2026-12-09~10</span><span class="note">채택 1 + 복원 2 · 수치·기준일 없음</span></div>
+      </article>
+      <article class="card" data-c="rate">
+        <div class="top"><span class="impact">우선순위 55 · 영향도 2.0/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name"><b>11월 가계대출 +5.8조원</b> — 집단대출이 혼자 주담대를 끌어올렸다</div>
+        <div class="why">전 금융권 <b>+5.8조원</b>(전월 +6.4조, 전년 동월 +4.4조). 주담대 <b>+4.1조</b>(전월 +3.9조) 확대, 기타대출 +1.7조(전월 +2.4조) 축소. <b>2026년 1~11월 누적 +48.3조원</b>으로 2025년 연간(+38.0조원)을 이미 넘었다. <b>은행권 주담대 구성이 핵심이다</b> — 10월 +3.3조(일반 +1.4 / <b>집단 +1.2</b> / 전세 -0.5) → 11월p +3.6조(일반 <b>+0.9</b> / <b>집단 +1.9</b> / 전세 -0.4). 집단대출 추이는 4월 +2.6 → 7월 +1.1 → 10월 +2.4 → <b>11월 +2.7조</b>. 배경은 <b>거래량 급감</b>: 전국 주택 매매거래량 3월 7.2만호 → 9월 <b>4.9만호</b>, 수도권 APT 2.7만호 → <b>1.8만호</b>(국토부). 금융위 전요섭 사무처장은 집단대출이 <b>금융회사별 총량목표에서 별도 관리</b>되므로 연말 대출절벽 우려는 크지 않다고 밝혔다. <b>즉 11월 주담대 증가는 새로 집을 산 수요가 아니라 이미 승인된 분양·입주 잔금의 실행이다 — 가격 반등 신호로 읽으면 안 된다.</b></div>
+        <div class="meter"><i style="width:55%"></i></div>
+        <div class="src"><span class="tag">금융위원회 보도자료 (T1) · 보도시점 2026-12-11(금) 조간 · PDF 전문</span><span class="note">1차 출처 · 금리 축을 메운 자료</span></div>
+      </article>
+      <article class="card" data-c="rate">
+        <div class="top"><span class="impact">우선순위 51 · 영향도 2.0/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name">11월 은행 가계대출 +4.7조원 — 두 집계가 동시에 참이다</div>
+        <div class="why">11월 은행권 가계대출이 <b>4조7,000억원</b> 증가해 전월(+5조원)보다 증가폭이 줄었지만 기준금리 인상에도 증가세가 이어졌고 대부분이 주담대였다. 금융위 1차 출처(전 금융권 <b>+5.8조</b>, 은행권 <b>+4.7조</b>)와 수치가 정확히 일치한다. <b>한국은행 은행권 집계와 금융위 전 금융권 집계는 모수가 달라 +4.7조와 +5.8조가 동시에 참이다</b> — 11/13 회차에서 10월 가계대출이 "한국은행 +5조(은행권) vs 금융위 +6.4조(전 금융권)"로 갈렸던 것과 같은 구조다.</div>
+        <div class="meter"><i style="width:51%"></i></div>
+        <div class="src"><span class="tag">동아일보 (T2) · 2026-12-10~11</span><span class="note">1차 출처와 교차 일치</span></div>
+      </article>
+      <article class="card restored" data-c="rate">
+        <div class="top"><span class="impact">우선순위 61 · 영향도 2.2/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>10월 주담대 평균금리 연 4.98%</b> — 14년 7개월래 최고, 6개월 연속 상승</div>
+        <div class="why">한국은행 집계 10월 예금은행 주담대 평균금리 <b>연 4.98%</b>, <b>6개월 연속 상승</b>, 14년 7개월래 최고. 금통위는 2026년 7월 이후 세 차례 인상(7/16·8/27 인상, 10/22 동결, <b>11/26 인상</b>)해 기준금리가 2.50% → <b>3.25%</b>가 됐다. <b>⚠️ 아시아경제 12/10 기사의 "주담대 금리 14년 만 최고"는 10월 수치를 가리킨다 — 11월 26일 인상분은 아직 반영되지 않았다.</b> 한국은행 가중평균금리는 매월 하순 발표되므로 2일 창에서는 구조적으로 탈락한다.</div>
+        <div class="meter"><i style="width:61%"></i></div>
+        <div class="src"><span class="tag">머니투데이·아시아경제 (T2) · 2026-12-08·12-10 · 한국은행 인용</span><span class="note">리더 복원 — 기간 외 · 공시 주기 문제</span></div>
+      </article>
+      <article class="card restored" data-c="rate">
+        <div class="top"><span class="impact">우선순위 47 · 영향도 1.9/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name"><b>단기 COFIX 3.40 → 3.60%</b> — 기준금리 인상이 2주 지나 반영됐다</div>
+        <div class="why">전국은행연합회 공시: 12/9(대상 11.28~12.4) <b>3.58%</b> · 12/2(11.21~11.27) <b>3.60%</b> · 11/25(11.14~11.20) <b>3.40%</b> · 11/18 3.47% · 11/11 3.50%. <b>11/27 회차에서 "단기 COFIX 하락은 대상기간이 11/26 인상 전 구간이기 때문"이라고 설명했던 것이 그대로 확인됐다</b> — 인상이 포함된 11.21~11.27 구간이 <b>+20bp</b> 튀었다. <b>월별 COFIX는 아직 인상 미반영</b>: 11/16 공시는 대상월이 10월(신규취급액 <b>3.62%</b>·잔액 3.26%·신잔액 2.93%)이고 <b>11월분 공시일은 12월 15일(화)</b>이다. 변동금리 차주 중 단기 COFIX 연동은 이미 반영됐고, <b>신규취급액기준 연동(6·12개월 주기)은 12/15 공시부터 순차 반영</b>된다.</div>
+        <div class="meter"><i style="width:47%"></i></div>
+        <div class="src"><span class="tag">전국은행연합회 COFIX 공시 (T1) · 2026-12-09 · Playwright 시계열 전량</span><span class="note">리더 복원 — 기간 외(매주 수요일 공시)</span></div>
+      </article>
+      <article class="card" data-c="rate">
+        <div class="top"><span class="impact">우선순위 48 · 영향도 1.9/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">건설 체감경기 <b>CBSI 70.2</b> 두 달째 하락 — 10월 수주는 <b>+75.1%</b></div>
+        <div class="why">한국건설산업연구원 11월 CBSI 종합실적지수 <b>70.2</b>(전월 70.6, -0.4p)로 <b>두 달 연속 하락</b>. 기준선 100 미만은 비관 기업이 더 많다는 뜻이다. <b>신규수주지수 62.7</b>(-7.5p)이 가장 큰 낙폭이고 주택·비주택건축 체감경기가 크게 떨어졌다. 반면 <b>10월 건설수주는 전년 동월 대비 +75.1%</b> — 민간 재개발·재건축과 데이터센터 사업 증가 효과다. 건설업 취업자 <b>30개월째 감소</b>, 공사비 1년 새 <b>+5.4%</b>. <b>수주 +75%와 체감경기 하락이 공존하는 것은 수주가 정비사업·데이터센터에 쏠려 있고 일반 주택건축에는 돌아가지 않기 때문</b>이다. 공사비 +5.4%는 조합 분담금에 직접 반영되는 숫자이며, 정부의 공사비협상 단축 컨설팅이 겨누는 지점이 바로 여기다.</div>
+        <div class="meter"><i style="width:48%"></i></div>
+        <div class="src"><span class="tag">뉴스1 (T2) · 2026-12-10 · 한국건설산업연구원</span><span class="note">원문 fetch</span></div>
+      </article>
+      <article class="card" data-c="region">
+        <div class="top"><span class="impact">우선순위 44 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>토허제 해제 요청 — 서울 6곳 + 경기 9곳</b> (지역 상세)</div>
+        <div class="why"><b>서울 해제 6곳</b>: 강남·송파·용산·광진·노원·도봉. <b>재지정 2곳</b>: 영등포·종로(도시개발 투기 우려). <b>경기 해제 9곳</b>: 수원 장안·팔달, 성남 분당·수정·중원, 용인 수지, 과천·하남·의왕. 경기는 <b>정량지표로 지정 요건 미달</b>을 근거로 든 사례도 있다. 해제 사유의 공통분모는 <b>전세 매물 감소와 전세의 월세화</b>였다 — 한 지자체 관계자는 "전세의 월세화를 가장 큰 문제로 보고 의견을 제출했다"고 말했다. <b>노원·도봉은 가격이 오르고 거래도 늘어난 지역이어서 해제 명분이 약하고</b>(노원 +3.47%·도봉 +3.83%), 반대로 <b>강남·송파·용산·과천·분당은 거래 반토막 + 가격 하락이라는 요건을 수치로 갖췄다</b>. 해제되면 실거주 의무가 사라져 <b>전세를 낀 매수가 다시 가능해지고 전세 공급도 늘어난다</b>. 단 지자체 의견은 기초자료일 뿐 결정권은 국토부에 있다.</div>
+        <div class="meter"><i style="width:44%"></i></div>
+        <div class="src"><span class="tag">아주경제 단독 (T3) · 2026-12-10 · 37곳 전수 취재</span><span class="note">1차 출처 확인 필요 · 12월 말 결정</span></div>
+      </article>
+      <article class="card restored" data-c="region">
+        <div class="top"><span class="impact">우선순위 26 · 영향도 1.4/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">서울 지역 단위 소식 6건 (전부 T3 — 1차 출처 확인 필요)</div>
+        <div class="why"><b>① 서초로·사당·이수 지구단위계획</b>(아유경제 12/10): 높이 제한 완화 + <b>이동노동자 쉼터 설치 시 용적률 인센티브</b> — 공공기여 메뉴가 늘어 소규모 개발에서 쓸 수 있다. <b>② 역세권 활성화사업 3건</b>(12/10): 강동 <b>풍납동 504-2</b>(강동구청역) 지상 33층 218가구 주거복합 / <b>잠원동 28-10 외 1필지</b> 19층 업무·상업복합 / <b>논현동 240-10</b> 20층 업무복합. <b>③ 성북 정릉동 898-16 재개발</b>(12/9): 신속통합기획 확정, 공동주택 <b>885가구</b> — 성북은 2026년 서울 누계 1위(+18.44%)인데 주간 상승률이 +0.05%로 급락했고 정부 정비사업 <b>현장밀착지원 시범 대상</b>이다. <b>④ 부천시 조례</b>(12/10): 재개발·재건축 주민참여 활성화 조례 본회의 통과(부천시 한정). <b>⑤ 서울 정비사업장 63곳</b>(THE NEWS 12/8): <b>세입자 68.3%</b> vs 준공 후 예정 임대주택 <b>14.1%</b> — 대통령이 지적한 이주 수요 집중의 수치적 근거. <b>⑥ 정비사업 속도 순위</b>(땅집고 12/9): <b>송파·강남·노원 상위권, 종로 제자리</b> — 가격이 가장 많이 내린 곳이 사업 속도는 앞선다, <b>가격 지표와 사업 진행 지표가 분리돼 움직인다</b>.</div>
+        <div class="meter"><i style="width:26%"></i></div>
+        <div class="src"><span class="tag">아유경제·한국주택경제신문·THE NEWS·땅집고 (T3) · 2026-12-08~10</span><span class="note">리더 복원 6건 · 전부 1차 출처 확인 필요</span></div>
+      </article>
+      <article class="card" data-c="region">
+        <div class="top"><span class="impact">우선순위 26 · 영향도 1.0/4</span><span class="dir ">― 중립</span></div>
+        <div class="name">서울 9호선 4단계 연장 현장 점검 — 강동 고덕동</div>
+        <div class="why">김용석 대도시권광역교통위원회 위원장이 12월 10일 <b>강동구 고덕동 건설현장</b>을 찾아 적기 개통을 위한 공정과 안전관리를 당부했다. <b>동정자료이며 개통 일정 변경이나 신규 사업 결정은 포함되지 않았다</b> — 강동 교통 호재의 진행 상황 확인에 해당한다.</div>
+        <div class="meter"><i style="width:26%"></i></div>
+        <div class="src"><span class="tag">국토교통부 보도자료 857번 (T1) · 2026-12-10 17:09 · PDF</span><span class="note">채택 · 섹션 정원 · 수치·기준일 없음</span></div>
+      </article>
+      <article class="card restored" data-c="region">
+        <div class="top"><span class="impact">우선순위 39 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">지방 4건 — <b>울산 전세 159주 연속 상승</b>, 부산 전세가율 90%</div>
+        <div class="why"><b>① 울산</b>(울산매일 12/10): 매매 <b>2주 연속 하락</b>, 전세 <b>159주 연속 상승</b> — 공급 부재가 장기화된 지역의 전형. <b>② 부동산원 1차 출처 지방 세부</b>: 부산 -0.03%(영도 -0.07·사하 -0.06) · 대구 -0.02%(남구 -0.06·북구 -0.04) · <b>세종 +0.04%</b>(0.00 → 상승 전환, 새롬·종촌동) · 전남광주 -0.02% · 제주 -0.05%. 같은 날 지역지들은 대구 매매 하락폭 확대·전세 상승폭 축소, 충청권 전세>매매를 보도했다. <b>③ 부산 전세가율</b>(부산일보 12/10, 복원): 일부 단지 <b>매매가의 90%</b> — <b>역전세·보증금 미반환 위험 구간</b>이고 부산 매매가는 하락 중(-0.03%)이다 → <b>임차인은 보증보험, 매수자는 선순위 보증금 확인 필수</b>. <b>④ 창원/포항</b>(12/8, 복원): 창원 <b>통합심의 첫 가동</b> 가음1구역 396세대 조건부 의결 / 포항은 미분양관리지역 제외 후에도 <b>준공 후 미분양</b> 중심 악성 미분양 잔존. <b>"매매는 꺾이고 전세는 오른다"는 구조가 서울만의 현상이 아니다.</b> 그리고 미분양 매입확약은 <b>수도권 규제지역 전용</b>이라 지방 미분양은 수혜 범위 밖이다.</div>
+        <div class="meter"><i style="width:39%"></i></div>
+        <div class="src"><span class="tag">울산매일·부산일보·쿠키뉴스·경북매일 (T3) + 부동산원 (T1) · 2026-12-08~10</span><span class="note">채택 1 + 복원 3 · 1차 출처 확인 필요</span></div>
+      </article>
+      <article class="card" data-c="supply">
+        <div class="top"><span class="impact">우선순위 50 · 영향도 2.0/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>12월 입주전망지수 75.3</b> — 7개월 만 최저, 서울은 1년 만에 90 아래</div>
+        <div class="why">주택산업연구원 설문. 12월 전국 입주전망지수 <b>75.3</b>(-10p) — 5월(74.1) 이후 <b>7개월 만에 최저</b>, 한 달 만에 하락 전환. 수도권 <b>-14.9p</b>·광역시 <b>-25p</b>·도 지역 +3.1p. 인천 -22.9p·경기 -16.7p·<b>서울 -5.1p(1년 만에 90 아래)</b>, 지방은 세종 -38.4p·대전 -28.2p·광주 -26.7p(전남 +24.3p·전북 +11.1p). 인천은 12월 서구·검단·계양에서 <b>3,800여 가구</b>가 한꺼번에 입주하고 부산은 3,700여 가구(전월 1,000여)·광주 1,400여 가구. <b>서울은 12월 입주가 900여 가구에 그쳤는데도 지수가 떨어졌다</b> — 주산연은 "강남3구에 이어 성동·강동 등 한강벨트까지 매매가격이 하락 전환해 기대심리가 위축"됐다고 분석했다. 12월 전국 입주 예정 <b>1만6,000여 가구</b>(전월 +45%, 전년 동월보다는 감소). <b>입주장 전세가 쏟아질 인천 서구·검단·계양·부산은 단기 전세 약세, 반대로 서울은 입주가 900가구뿐이라 전세 공급 압력이 거의 없다</b> — 서울 전세 96주 연속 상승이 꺾이지 않는 이유 중 하나다.</div>
+        <div class="meter"><i style="width:50%"></i></div>
+        <div class="src"><span class="tag">아시아경제 (T2) · 2026-12-10 · 주택산업연구원</span><span class="note">원문 fetch · 주산연 1차 출처는 미확보</span></div>
+      </article>
+      <article class="card restored" data-c="supply">
+        <div class="top"><span class="impact">우선순위 40 · 영향도 1.8/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>12월 수도권 분양전망지수 68.1</b> — 18.9p 급락, 4개월 연속 악화</div>
+        <div class="why">주택산업연구원: 전국 <b>72.9</b>(-8.4p), <b>수도권 68.1</b>(-18.9p)로 전국 평균을 <b>밑도는 역전</b>. 서울 91.4 → <b>86.1</b>(-5.3p), 경기 85.7 → <b>60.0</b>(-25.7p), 인천 83.9 → <b>58.1</b>(-25.8p). 한국주택협회·대한주택건설협회 회원사 설문으로 산출하며 100 미만은 부정 전망 우위. 주산연은 대출금리 상승·대출 규제로 자금조달 부담이 커졌고 주식시장 변동성 확대, 서울 주요 지역 주택가격도 분양 기대감을 낮췄다고 설명했다. <b>다만 같은 조사에서 내년 수도권 집값 상승 전망은 유지됐다.</b> <b>경기·인천이 25%p 넘게 빠진 것은 같은 주 정부가 발표한 민간택지 미분양 매입확약이 겨눈 바로 그 시장이 얼어붙었다는 뜻</b>이다 — 대책의 타이밍은 맞았다.</div>
+        <div class="meter"><i style="width:40%"></i></div>
+        <div class="src"><span class="tag">머니투데이 (T2) · 2026-12-08 · 주택산업연구원</span><span class="note">리더 복원 — 기간 외(매월 초 발표)</span></div>
+      </article>
+      <article class="card restored" data-c="supply">
+        <div class="top"><span class="impact">우선순위 40 · 영향도 1.8/4</span><span class="dir up">▲ 상승</span></div>
+        <div class="name"><b>소형 아파트 거래 5년 내 최다</b> — 공급 10.41%에 청약 28.87%가 몰린다</div>
+        <div class="why">부동산원·부동산R114 집계. 2026년 상반기 전국 전용 60㎡ 이하 거래량 <b>12만3,264건</b>(전년 동기 11만4,158건, +7.98%)으로 2022~2026년 중 최다. 1~11월 소형 1순위 평균 경쟁률 <b>15.51 : 1</b>로 전체 평균(5.59 : 1)의 <b>약 2.8배</b>. R114 기준 1~11월 60㎡ 이하 일반분양은 1만315가구로 전체(9만9,128가구)의 <b>10.41%</b>에 그쳤으나 <b>전체 1순위 청약자의 28.87%</b>가 소형에 접수했다. 반면 2026년 60㎡ 이하 입주 물량(임대 제외)은 3만8,499가구로 2025년 5만2,907가구 대비 <b>-27.23%</b>이고 전체 입주 대비 비중도 2023년 29.21% → 2026년 <b>22.16%</b>로 낮아졌다. 배경은 분양가 상승·대출 규제에 따른 초기 자금 부담, 1~2인 가구 증가, 전월세 매물 감소. <b>공급 10.41%에 수요 28.87%가 몰리는 구조적 불일치</b>이고 입주도 27% 줄었다 — 소형 신축 빌라·오피스텔 주택 수 제외 특례 연장까지 붙으면 <b>전용 60㎡ 이하는 당분간 수급이 가장 타이트한 평형</b>이다.</div>
+        <div class="meter"><i style="width:40%"></i></div>
+        <div class="src"><span class="tag">한국건설경제뉴스 (T3) · 2026-12-09 · 부동산원·부동산R114</span><span class="note">리더 복원 — 기간 외 · 원문 fetch</span></div>
+      </article>
+      <article class="card restored" data-c="supply">
+        <div class="top"><span class="impact">우선순위 34 · 영향도 1.5/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">청약 양극화 2건 — <b>10월 전국 68%가 1대 1 미달</b></div>
+        <div class="why"><b>① 10월 전국 청약 68%가 1대 1 미달</b>(헤럴드경제 12/8, 복원 · ⚠️ 집계기관·모집단 미표기): 소형 <b>15.51:1</b>과 합쳐 보면 <b>평균이 아니라 양극화가 실체</b>다. 소형·분양가상한제 단지에 수십 대 1이 몰리고 나머지 <b>7곳 중 5곳은 미달</b>한다 — "청약 경쟁률 평균"은 의사결정에 쓸 수 없는 숫자다. <b>② 반포 33억 청약에 양가 부모가 집 팔고 월세로</b>(헤럴드경제 12/10, Jev 채택 영향도 0.8/4·섹션 정원 · ⚠️ T3): 시장 지표가 아니라 사례 기사다. 분양가상한제 단지의 차익 기대가 여전히 크고 대출 규제 아래 <b>현금 조달 압력이 가족 단위로 번졌다</b>. 고위험 주담대 규제가 2027년 1분기 시행되면 이런 고가 청약의 자금 조달은 더 어려워진다.</div>
+        <div class="meter"><i style="width:34%"></i></div>
+        <div class="src"><span class="tag">헤럴드경제 (T3) · 2026-12-08·12-10</span><span class="note">복원 1 + 채택 1 · 집계 기준 미표기</span></div>
+      </article>
+      <article class="card restored" data-c="auction">
+        <div class="top"><span class="impact">우선순위 40 · 영향도 2.4/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>11월 전국 아파트 경매 4,736건</b> — 올해 첫 4,000건 돌파, 서울 낙찰가율 94.4%</div>
+        <div class="why">지지옥션 11월 경매동향보고서(12/7 발표). 전국 아파트 진행 <b>4,736건</b>(10월 3,851건, <b>+23.0%</b>)으로 올해 처음 4,000건을 넘었다. 전국 낙찰률 <b>32.4%</b>(-1.5%p)·낙찰가율 <b>83.4%</b>(-1.8%p)·평균 응찰자 <b>4.7명</b>(-0.7명)으로 전체 지표가 <b>2개월 연속 하락</b>. <b>서울 낙찰가율 94.4%</b>(전월 100.1%, -5.7%p)는 2025년 2월(91.8%) 이후 <b>1년 9개월 만에 최저</b>이고 서울 낙찰률은 25.9%(전월 21.8%, +4.1%p), 평균 응찰자는 <b>4.0명</b>(전월 5.5명)으로 2022년 11월(3.4명) 이후 <b>4년 만에 최저</b>다. 경기 낙찰률 43.5%(-1.0%p)·낙찰가율 86.8%(-0.5%p, <b>3개월 연속 하락</b>). <b>물건 적체는 주거용을 넘어섰다</b> — 전국 주거시설 경매 <b>1만5,102건</b>(+18%)으로 <b>2006년 8월 이후 최다</b>, 업무·상업시설 <b>1만2,000건</b>(+18%)으로 <b>2001년 통계 집계 이래 처음 1만건 돌파</b>. 증가율은 강원 +86.6%·부산 +51.4%·전남광주 +41.9%·충남 +39.5%·대구 +37.5%로 <b>지방 중심</b>. 12/04 회차의 "서울 낙찰률 21.8%"·11/13 회차의 "낙찰가율 100.1%"가 이번 보고서 전월 수치와 정확히 일치해 <b>누적 기록이 어긋나지 않았다</b>.</div>
+        <div class="meter"><i style="width:40%"></i></div>
+        <div class="src"><span class="tag">지지옥션 11월 경매동향보고서 · 서울STV뉴스·데일리매거진 2개 매체 수치 일치 · 2026-12-08</span><span class="note">리더 복원 — 기간 외(매월 초 발표) · 원문 2건 대조</span></div>
+      </article>
+      <article class="card restored" data-c="auction">
+        <div class="top"><span class="impact">우선순위 40 · 영향도 2.4/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>25억 이상 경매 응찰자 7.7명 → 1.7명</b> — 초고가 구간이 먼저 무너졌다</div>
+        <div class="why">지지옥션 11월 가격대별 서울 아파트: 감정가 <b>25억원 이상</b>은 평균 응찰자 <b>7.7명 → 1.7명</b>, 낙찰가율 <b>97.1% → 90.8%</b>. 감정가 <b>15억원 이하</b>는 응찰자 5.6명 → 4.3명, 낙찰가율 103.6% → <b>100.0%</b>. <b>지역 역전은 경매에도 있다</b> — 서울에서 <b>성동 114.4%·동대문 107.5%</b>가 100%를 크게 넘겼고 경기에서는 <b>광명 111.0%·화성 동탄 107.7%·용인 수지 105.6%·수원 영통 103.1%</b>가 강세였다. <b>25억 이상은 단독 응찰·유찰이 기본이 되는 국면</b>이고 낙찰가율 90.8%는 종전 97.1%와 달리 "경매 메리트"가 생기기 시작했다는 뜻이다. 반대로 <b>15억 이하는 100.0% — 감정가를 그대로 주고 사는 시장이라 경매로 접근할 이유가 없다</b>. 성동·동대문·광명·동탄처럼 110% 전후인 곳은 <b>일반 매매가 더 유리하다</b>. 물건이 2006년 이후 최다로 쌓이는 중이므로 2027년 상반기로 갈수록 선택지는 늘고 가격은 내려갈 가능성이 높다 — <b>지금 무리하게 받을 시장이 아니다</b>.</div>
+        <div class="meter"><i style="width:40%"></i></div>
+        <div class="src"><span class="tag">지지옥션 11월 경매동향보고서 · 2026-12-08 · 원문 2건 대조</span><span class="note">리더 복원 — 기간 외 · 투자 판단 핵심</span></div>
+      </article>
+      <article class="card restored" data-c="auction">
+        <div class="top"><span class="impact">우선순위 21 · 영향도 1.2/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name"><b>신촌 명물거리 빌딩, 4차 유찰 끝 감정가 49.1% 낙찰</b> — 기간 내 유일 경매 사례</div>
+        <div class="why">서대문구 창천동 명물거리 지상 5층 건물이 4차례 유찰 끝에 <b>감정가의 49.1%인 43억7,500만원</b>에 낙찰됐다. 이화여대 정문 인근 건물도 <b>감정가 64.4%인 271억원</b>에 매각. <b>신촌·이대 소규모 상가 공실률 22.4% — 2년 새 2.4배</b>가 됐다. <b>같은 서울에서 아파트는 94.4%, 상가 건물은 49.1%에 낙찰된다.</b> 4회 유찰은 최저가가 감정가의 약 40~50%대까지 내려간다는 뜻이고 이 수준에서야 수요가 붙었다. 상업용은 <b>임대수익(공실률)이 가격을 결정</b>하므로 공실률 22.4% 상권에서는 반값도 비쌀 수 있다. 업무·상업시설 경매가 2001년 이후 처음 1만건을 넘은 흐름과 같은 이야기다.</div>
+        <div class="meter"><i style="width:21%"></i></div>
+        <div class="src"><span class="tag">뉴스1 (T2) · 2026-12-11 05:05 · 지지옥션 자료</span><span class="note">리더 복원 — 우선순위 21 · 기간 내 유일</span></div>
+      </article>
+      <article class="card restored" data-c="auction">
+        <div class="top"><span class="impact">우선순위 39 · 영향도 1.8/4</span><span class="dir down">▼ 하락</span></div>
+        <div class="name">경기 아파트 경매 1,300건 돌파 — <b>원문 fetch 실패, 교차 확인</b></div>
+        <div class="why">11월 경기 아파트 경매 진행 <b>1,300건 초과</b>, 매각은 늘었으나 낙찰률·낙찰가율 동반 하락. <b>구글뉴스 리다이렉트 해제 후 본문이 0자로 반환돼 수치를 직접 확인하지 못했고</b>, 같은 지지옥션 보고서를 인용한 다른 기사(경기 낙찰률 43.5%·낙찰가율 86.8%·응찰자 5.0명)로 교차 확인했다. <b>수집 메모</b>: 18건 중 17건은 Playwright <code>pg.url</code>로 실제 기사 URL과 본문을 함께 얻었는데 <code>ajunews.com</code> 1건만 본문이 비었다.</div>
+        <div class="meter"><i style="width:39%"></i></div>
+        <div class="src"><span class="tag">아주경제 (T2) · 2026-12-08 · 교차 확인</span><span class="note">리더 복원 — 기간 외 · 원문 미확보</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Council</span>
+    <h2 class="t">같은 한 주를 다섯 관점으로 읽으면</h2>
+    <div class="council" style="margin-top:30px">
+      <div class="voice"><span class="who">📊 Analyst</span><p>서울 매매 <b>-0.05%</b> · 전세 <b>+0.10%</b> · 경매 낙찰가율 <b>94.4%</b> · 상승거래 <b>48.9%</b> — <b>네 지표가 모두 "매매는 꺾이고 임대는 조인다"로 수렴</b>하며, 2026년 누계는 성북 +18.44% vs 강남 -3.61%로 역전이 확정됐다.</p></div>
+      <div class="voice"><span class="who">🐂 Bull</span><p>민간택지 미분양을 <b>최대 100%</b> 매입 확약하고 통합지원센터가 출범했으며 공사비 협상 단축으로 <b>1,000세대당 30억원</b> 절감이 제시됐다 — <b>공급 측 비용과 위험이 동시에 내려갔고</b>, 전용 60㎡ 이하는 공급 10.41%에 청약 28.87%가 몰리는 품목 부족 상태다.</p></div>
+      <div class="voice"><span class="who">🐻 Bear</span><p>2027년 1분기부터 25억 초과 주택 주담대 위험가중치가 <b>4배</b>가 되고 <b>잔액에도</b> 적용된다. 분양전망 68.1 · 입주전망 75.3 · 건설 CBSI 70.2가 동시에 꺾였고 경매 물건은 <b>2006년 이후 최다</b>로 쌓인다. 25억 이상 경매 응찰자가 7.7명 → <b>1.7명</b>이 된 것은 고가 수요가 사라졌다는 뜻이다.</p></div>
+      <div class="voice"><span class="who">🏠 Veteran</span><p>2025년 1위(송파 <b>+19.78%</b>)가 2026년 <b>+1.69%</b>가 되고 2025년 최하위권(중랑 +0.70%)이 <b>+12.97%</b>가 됐다. <b>순환은 이미 한 바퀴 돌았다.</b> 다음 국면의 질문은 "외곽이 언제 꺾이나"이고, 성북이 한 달 만에 +0.39% → <b>+0.05%</b>로 내려온 것이 그 첫 신호다.</p></div>
+      <div class="voice"><span class="who">⚖️ Regulator</span><p>세법이 <b>"보유"에서 "거주"를 묻는 체제</b>로 바뀌었고(공정시장가액비율 60 → 70~80%), 금융은 차주 규제에서 <b>은행 자본 규제</b>로 수단을 옮겼다. 12월 말 토허제 재지정 결정이 남았는데 수도권 15곳이 해제를 요청했고 그중 <b>강남·송파·용산·과천·분당은 거래 반토막 + 가격 하락이라는 요건을 수치로 갖췄다.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-soft">
+  <div class="wrap reveal">
+    <span class="eyebrow">다음 주</span>
+    <h2 class="t">12월 15일 COFIX와 12월 말 토허제 결정이 두 축이다</h2>
+    <table class="tbl">
+      <thead><tr><th>날짜</th><th>이벤트</th><th>예상 영향</th></tr></thead>
+      <tbody>
+        <tr><td><b>12/11(금)</b></td><td>주택공급 통합지원센터 출범</td><td>수도권 지연 사업장 실태조사 착수 · 애로 접수 창구 가동 (국토부 1차 출처 확정)</td></tr>
+        <tr><td><b>12/15(화)</b></td><td><b>월별 COFIX 공시(11월분)</b></td><td><b>11/26 기준금리 인상이 월별 COFIX에 처음 반영</b>되는 시점. 10월분 3.62% 대비 상승 폭이 변동금리 차주 체감 금리를 결정한다</td></tr>
+        <tr><td>12/15(화) 전후</td><td>부동산원 11월 전국주택가격동향(월간)</td><td>주간 지표의 하락 전환이 월간 통계로 확인되는지</td></tr>
+        <tr><td><b>12/17(목) 14:00</b></td><td><b>부동산원 주간동향(12.14 기준)</b></td><td><b>서울 3주 연속 하락 여부</b>와 낙폭 방향(-0.05%에서 확대/축소) · 분당·과천의 하락 전환이 이어지는지</td></tr>
+        <tr><td>12월 중순</td><td>국토부 11월 주택통계(거래량·미분양)</td><td>9월 4.9만호까지 줄어든 매매거래량의 반등 여부 · 민간택지 매입확약의 전제인 미분양 추이</td></tr>
+        <tr><td>12월 말</td><td>은행연합회 대출유형별 스트레스 금리 적용비율 고시</td><td>2027년 상반기 DSR 한도 확정 — 지방 2단계 유지가 수치로 확인된다</td></tr>
+        <tr><td><b>12월 말(만료)</b></td><td><b>토지거래허가구역 재지정·해제 결정</b></td><td><b>이번 달 최대 변수.</b> 수도권 15곳이 해제를 요청했고 경기도 의견이 다음 주 국토부에 전달된다. 해제 시 실거주 의무 소멸 → 전세 공급 회복 · 갭 매수 재개</td></tr>
+        <tr><td>12월 말</td><td>「주택공급 디지털 상황판」 공개</td><td>공급 계획·추진상황 공개로 사업장별 지연 여부를 외부에서 확인 가능해진다</td></tr>
+        <tr><td>2027년 1월</td><td>다음 금융통화위원회</td><td><b>2026년 회의는 11/26이 마지막</b>(한국은행 1차 출처 실측) — 12월 중 기준금리 변경은 없다</td></tr>
+        <tr><td>2027년 1분기</td><td>고위험 주담대 위험가중치 2~4배 적용 + SSyRB 시범운영</td><td>시행 전 선수요가 연말~1분기에 몰릴 수 있다</td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub" style="margin-top:30px"><b>추적해야 할 열린 질문 셋.</b> ① <b>외곽은 언제 꺾이나</b> — 성북이 한 달 만에 +0.39% → +0.05%로 내려왔다. 노원 +0.20%·도봉 +0.18%가 유지되는지가 2027년 초 서울 방향을 가른다. ② <b>토허제 해제가 전세난을 풀까</b> — 해제 요청의 주된 사유가 전세 매물 감소였다. 해제가 전세 공급을 늘릴지, 갭 매수를 되살려 매매를 자극할지는 해제 범위에 달렸다. ③ <b>25억 이상 경매는 어디까지 내려가나</b> — 응찰자 1.7명·낙찰가율 90.8%는 시작 단계일 수 있고, 2027년 1분기 자본규제가 더해지면 고가 경매의 매수 기반은 더 얇아진다.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">검증 메모</span>
+    <h2 class="t">리더가 잡은 것 — 보도시점, 기준 병기, 그리고 또 그 인터프리터</h2>
+    <table class="tbl">
+      <thead><tr><th>건</th><th>무엇이 문제였나</th><th>어떻게 처리했나</th></tr></thead>
+      <tbody>
+        <tr><td><b>보도시점 ≠ 등록일</b></td><td>전세사기 472건 자료는 게시판 등록일이 <b>12/9 11:00</b>이라 기간 밖으로 떨어진다</td><td>첨부 파일명이 <code>261210(조간)</code> — <b>첨부 PDF 첫 줄 보도시점만이 정확한 공개일</b>(11/27·12/04 원칙 재적용). 금융위 가계대출 자료도 <b>배포 12/10 10:00 · 보도시점 12/11 조간</b>이라 창에 들어왔다</td></tr>
+        <tr><td><b>연속 주수 셈법</b></td><td>한국일보 "94주 연속 상승" vs 연합뉴스 "96주 만에 상승 중단"</td><td>양쪽 원문 fetch로 기준 차이를 확인(연속 주수 vs 오름세 시작 이후 경과 주차). 이 라인 누적 기록(92→93→94주)과 일치하는 <b>94주 연속</b>을 채택. <b>기준 병기 원칙 7번째 적용</b></td></tr>
+        <tr><td><b>같은 달 경매가 두 숫자</b></td><td>정부(법원경매정보) 서울 아파트 <b>매각가율 97.8%</b> vs 지지옥션 <b>낙찰가율 94.4%</b> — <b>3.4%p 차이</b></td><td>11/13에는 자산군 차이(비아파트 포함)로 설명했으나 이번엔 <b>둘 다 서울 아파트</b>다. 집계 모수·매각 시점 처리 차이로 보고 <b>집계기관을 병기해 둘 다 적되 섞지 않았다</b>. <b>기준 병기 8번째 적용</b></td></tr>
+        <tr><td><b>평균 vs 중위</b></td><td>같은 KB 자료인데 조선비즈는 전세 <b>중위 6억5,000만원</b>, 서울경제는 <b>평균 7억3,607만원</b></td><td>전환율 계산에 쓰인 것은 평균값임을 확인하고 <b>중위·평균을 각각 기준과 함께 표기</b>. 섞으면 없는 추세가 생긴다</td></tr>
+        <tr><td><b>"14년 만 최고"의 기준일</b></td><td>아시아경제 12/10 기사의 "주담대 금리 14년 만 최고"가 12월 수치로 읽힌다</td><td>원문 대조 결과 <b>한국은행 10월 가중평균금리 4.98%</b>를 가리킨다 — <b>11/26 인상분은 미반영</b>임을 본문에 명시</td></tr>
+        <tr><td><b>존재하지 않는 금통위</b></td><td>12월 금통위를 전제로 쓰면 11/21 회차와 같은 함정</td><td><b>한국은행 금통위 일정 페이지를 신규 1차 출처로 확보</b>해 2026년 회의 8회를 전수 실측 — <b>11/26이 마지막, 12월 회의 없음</b></td></tr>
+        <tr><td><b>Jev 중복 판정</b></td><td>2건 모두 같은 앵커(미분양 매입확약)에 흡수 — 우선순위 <b>81</b>인 스트레스 DSR 연장이 탈락</td><td>전수 확인 후 <b>2건 모두 복원</b>. <b>오판 아홉 회차 연속</b>이고 후보 47건(40건 미만)에서도 발생 → <b>후보 수와 무관하게 리더 전수 확인을 기본값으로 유지</b></td></tr>
+        <tr><td><b>인터프리터 함정(재발)</b></td><td><code>hwp5text.py</code>에 <code>-I</code>를 붙여 <code>ModuleNotFoundError: olefile</code></td><td>12/04 교훈 그대로 <b>한 번 실패한 뒤 플래그를 빼서 해결</b>. Playwright·<code>olefile</code> = <code>/usr/bin/python3</code>, <code>news_jev.py</code> = <code>~/doc-eval/.venv/bin/python3</code></td></tr>
+        <tr><td><b>구글뉴스 RSS 429</b></td><td>17개 질의를 연속 호출하다 2건이 <b>HTTP 429</b></td><td>질의 사이 <b>8초 이상 간격</b> + 3회 재시도로 복구 — 총 614건 수집(기간 내 286건)</td></tr>
+        <tr><td><b>절단 플래그 회피</b></td><td>본문 36,061자에서 Council(31,023)·다음 주 이벤트(34,536)가 <code>--max-chars=30000</code> 밖 → 11/13의 구조적 플래그 재발 위험</td><td>표 중심 압축(지역·보조지표·청약을 표로 통합) + <b>운영 메모인 판독 품질 메모를 다음 주 이벤트 뒤로 이동</b> → 다음 주 이벤트가 <b>29,511자</b>로 절단 안에 들어왔고 해당 플래그는 발생하지 않았다</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn" style="margin-top:30px"><b>가용성 후퇴 2건.</b> <b>서울특별시 보도자료</b>는 접속·렌더링은 정상인데 <b>1면 목록 10건 전부가 비부동산</b>이어서 이번 주 수집 0건이다(4회차 연속 성공 기록 중단이 아니라 자료 자체가 없었다). <b>청약홈 APT 모집공고 목록</b>은 렌더링은 되나 <b>조회 조건 선택 UI만 반환</b>해 공고 목록을 얻지 못했고, <b>청약홈 경쟁률 전용 페이지는 5회차 연속</b> 404다. <b>주택산업연구원</b>(입주·분양전망지수 원본)과 <b>한국은행 통화정책방향 결정문 전문</b>도 여전히 미확보여서 언론 인용으로만 썼다.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>1차 출처 6곳(국토교통부 보도자료·참고설명자료, 금융위원회, 한국부동산원, 전국은행연합회, 한국은행, 국세청)의 원문과 공개 언론 보도를 TypeSafe Jev 판독으로 선별해 작성했습니다. 1차 출처 확인 수치와 언론 보도 수치를 구분해 표기했고, 집계기관·기준일이 명시되지 않은 수치에는 ⚠️를 달았습니다. 계획안·전망·추정치는 확정과 구분했습니다. 투자 결정 전 원문 확인을 권장합니다.</p>
+    <p class="fine">주간 부동산 브리핑 13회차 · 판독 기간 2026-12-10 ~ 2026-12-11 · 작성 2026-12-11 (금) 무인 실행 · 후보 47건 → 채택 20 + 복원 27 + 미복원 0 · doc-eval news 84.7</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, {passive:true});
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var chips = document.getElementById('chips');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#grid .card'));
+  chips.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip'); if(!btn) return;
+    chips.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.dataset.f;
+    cards.forEach(function(card){ card.hidden = !(f === 'all' || card.dataset.c === f); });
+  });
+})();
+</script>
+</body>
+</html>
