@@ -18,3 +18,8 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# 1차 출처 원본 바이너리 (텍스트 추출본 .txt 만 추적)
+reports/weekly/news-*/primary-sources/*.pdf
+reports/weekly/news-*/primary-sources/*.hwp
+reports/weekly/news-*/primary-sources/*.hwpx
