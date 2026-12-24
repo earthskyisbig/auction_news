@@ -45,6 +45,7 @@ for i, q in enumerate(QUERIES):
             time.sleep(12)
     if not ok:
         print(f"[{i+1}] {q} 최종 실패", flush=True)
+    json.dump(items, open(OUT, "w"), ensure_ascii=False, indent=1)  # 증분 저장(용량·중단 대비)
     time.sleep(9)
 
 json.dump(items, open(OUT, "w"), ensure_ascii=False, indent=1)
